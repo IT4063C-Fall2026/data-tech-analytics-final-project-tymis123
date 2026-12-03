@@ -7,40 +7,55 @@
 
 # ## Topic
 # *What problem are you (or your stakeholder) trying to address?*
-# Analyzing Technology Careers and the IT Job Market:                                                                                                   I want to look at the technology job market and the opportunities available for new graduates. Technology is always changing, so it can be hard for students to know which careers and skills are in demand. For this project, I want to look at IT jobs, salaries, job growth, and skills to better understand the job market.
+# 
+# Analyzing Technology Careers and the IT Job Market:
+# 
+# I want to look at the technology job market and the opportunities available for new graduates. Technology is always changing, so it can be hard for students to know which careers are in demand. For this project, I want to compare IT careers based on salary, job growth, and education requirements.
 # 
 
 # ## Project Question
 # *What specific question are you seeking to answer with this project?*
 # *This is not the same as the questions you ask to limit the scope of the project.*
-# Which IT careers are growing the most, and how do they compare based on salary, job growth, and skills needed?
+# 
+# Which IT careers are expected to grow the most, and how do they compare based on salary, job growth, and education requirements?
 
 # ## What would an answer look like?
 # *What is your hypothesized answer to your question?*
-# I think the results will show that some IT careers are growing faster and paying more than others. I also think skills like SQL, Python, and working with data will show up often in growing IT careers. I could use charts to compare salary and job growth between different careers.
+# 
+# I think the results will show that some IT careers are growing faster and paying more than others. I also think careers that require higher levels of education may offer higher salaries. I will use charts and data analysis to compare these careers and see if my predictions are correct.
 
 # ## Data Sources
 # *What 3 data sources have you identified for this project?*
 # *How are you going to relate these datasets?*
-# 1. BLS Employment Projections - File/XLSX: Gives employment projections and job growth information by occupation. BLS provides occupational projection tables as downloadable files.
-# 2. BLS occupational wage/employment data - File/data tables: We can use this for salary and employment information.
-# 3. USAJOBS Occupational Series - API/JSON: Gives occupational information and codes for different careers.                                                                                                                                                 
-# I plan to use three data sources for this project. I will use BLS employment data for job and salary information, BLS employment projections for job growth, and the O*NET API for skills needed for different IT careers. These datasets can be related using occupation names and occupation codes. Together, they will help me compare IT careers based on salary, growth, and skills.
+# 
+# 1. BLS Employment Projections (XLSX): Provides job growth projections, employment numbers, and education requirements.
+# 
+# 2. BLS Occupational Employment and Wage Statistics (XLSX): Provides salary and employment information for different occupations.
+# 
+# 3. USAJOBS Occupational Series (API/JSON): Provides occupational names and codes for federal careers.
+# 
+# I will compare the two BLS datasets using occupation names and codes. I will also use USAJOBS as a separate source to explore federal IT careers. Together, these sources will help me better understand the IT job market.
 
 # ## Approach and Analysis
 # *What is your approach to answering your project question?*
 # *How will you use the identified data to answer your project question?*
-# I will compare the data from the three sources to look at salary, job growth, and skills for different IT careers. I will use occupation names and codes to connect the datasets. Then I can use charts to compare the careers and look for patterns in the data.
+# 
+# I will start by reviewing and cleaning the datasets. Then, I will compare IT careers based on salary, job growth, and education requirements.
+# 
+# I will use static and interactive charts to compare careers and identify patterns in the data. I will also use machine learning models to predict job growth and compare how well each model performs.
+# 
+# Finally, I will review the results and explain what they show about the IT job market.
 
-# In[14]:
+# In[38]:
 
 
 import pandas as pd
 
+# Load the employment projections dataset
 bls_projections = pd.read_excel(
     "occupation.xlsx",
     sheet_name="Table 1.2",
-    header=2
+    header=1
 )
 
 employment_df = bls_projections.copy()
@@ -48,7 +63,7 @@ employment_df = bls_projections.copy()
 print(employment_df.columns.tolist())
 
 
-# In[6]:
+# In[39]:
 
 
 bls_wages = pd.read_excel("wages.xlsx")
@@ -57,11 +72,22 @@ bls_wages.head()
 
 # ## Resources and References
 # *What resources and references have you used for this project?*
-# Bureau of Labor Statistics (BLS) – Employment Projections data
-# Bureau of Labor Statistics (BLS) – Occupational Employment and Wage Statistics data
-# USAJOBS – Occupational Series API
+# 
+# ### Data Sources
+# - [BLS Employment Projections](https://www.bls.gov/emp/)
+# - [BLS Occupational Employment and Wage Statistics](https://www.bls.gov/oes/)
+# - [USAJOBS Occupational Series API](https://data.usajobs.gov/api/codelist/occupationalseries)
+# 
+# ### Tools and Documentation
+# - [Pandas](https://pandas.pydata.org/docs/) - Data cleaning and analysis.
+# - [Matplotlib](https://matplotlib.org/) - Data visualizations.
+# - [Seaborn](https://seaborn.pydata.org/) - Statistical visualizations.
+# - [Scikit-learn](https://scikit-learn.org/) - Machine learning and data preparation.
+# - [Requests](https://requests.readthedocs.io/) - Collecting API data.
+# - [Jupyter Notebook](https://jupyter.org/) - Project development.
+# - [Plotly](https://plotly.com/python/) - Interactive data visualizations.
 
-# In[7]:
+# In[40]:
 
 
 import requests
@@ -87,13 +113,13 @@ usajobs_data
 # In this section, I will explore the IT job market data to compare salaries, job growth, and employment trends.
 # I will also check for missing values, duplicates, and other issues in the datasets.
 
-# In[8]:
+# In[41]:
 
 
 get_ipython().run_line_magic('pip', 'install pandas openpyxl matplotlib seaborn')
 
 
-# In[9]:
+# In[42]:
 
 
 import pandas as pd
@@ -112,7 +138,7 @@ display(wages_df.head())
 print(wages_df.columns.tolist())
 
 
-# In[10]:
+# In[43]:
 
 
 # Statistical summary of employment data
@@ -130,7 +156,7 @@ display(wages_df.describe())
 # 
 # The salary dataset also shows differences in employment levels across occupations. These results will help me compare IT careers and understand which jobs may offer better opportunities.
 
-# In[11]:
+# In[44]:
 
 
 # Check for missing values
@@ -151,7 +177,7 @@ print("Salary Duplicates:", wages_df.duplicated().sum())
 # 
 # Neither dataset has duplicate rows. I will review the missing values and only remove information that is not useful for my analysis.
 
-# In[12]:
+# In[45]:
 
 
 print("Employment Data Types:")
@@ -165,7 +191,7 @@ print(wages_df.dtypes)
 # 
 # Most columns have the correct data types. However, some salary and percentage columns are stored as text instead of numbers. I will convert the columns needed for my analysis so I can compare salaries and job growth correctly.
 
-# In[13]:
+# In[46]:
 
 
 # Convert employment data columns to numbers
@@ -184,7 +210,7 @@ print(employment_df[[
 ]].dtypes)
 
 
-# In[14]:
+# In[47]:
 
 
 # Check the relationship between salary and job growth
@@ -200,7 +226,7 @@ display(correlation)
 # 
 # The correlation between salary and job growth is 0.21. This shows a weak positive relationship. Higher-paying jobs may have slightly higher growth, but salary alone does not strongly predict job growth.
 
-# In[15]:
+# In[48]:
 
 
 import matplotlib.pyplot as plt
@@ -219,7 +245,7 @@ plt.show()
 # 
 # I used a histogram to show how annual salaries are distributed across occupations. Most jobs fall within the lower salary ranges, while fewer jobs have very high salaries. This shows that higher-paying occupations are less common in the dataset.
 
-# In[16]:
+# In[49]:
 
 
 # Show the distribution of job growth
@@ -236,7 +262,7 @@ plt.show()
 # 
 # I used a histogram to show the expected job growth between 2025 and 2035. Most occupations are expected to have small to moderate growth. Some jobs are expected to decline, while a few have much higher growth rates.
 
-# In[17]:
+# In[50]:
 
 
 # Compare salary and job growth
@@ -259,7 +285,7 @@ plt.show()
 # The chart shows that higher salaries do not always mean higher job growth. 
 # Most jobs are grouped in the lower salary ranges, with different growth rates.
 
-# In[18]:
+# In[51]:
 
 
 import seaborn as sns
@@ -293,7 +319,7 @@ sns.barplot(
 # 
 # In this section, I will clean the datasets by checking missing values, duplicates, outliers, and data types. This will help make the data more accurate for my analysis.
 
-# In[19]:
+# In[52]:
 
 
 # Check missing values in both datasets
@@ -304,7 +330,7 @@ print("Salary Missing Values:")
 print(wages_df.isnull().sum())
 
 
-# In[20]:
+# In[53]:
 
 
 # Remove rows missing salary or job growth data
@@ -323,7 +349,7 @@ print(employment_df.isnull().sum())
 # 
 # I found missing values in both datasets. I removed rows from the employment data that were missing salary or job growth information because those values are important for my project. I kept other missing values that do not affect my current analysis.
 
-# In[21]:
+# In[54]:
 
 
 # Check for duplicates
@@ -339,7 +365,7 @@ wages_df = wages_df.drop_duplicates()
 # 
 # I checked both datasets for duplicate rows. I used Python to remove any duplicates so the same information would not be counted twice.
 
-# In[22]:
+# In[55]:
 
 
 # Check the highest and lowest salaries
@@ -391,13 +417,6 @@ print(employment_df["Employment change, percent, 2025–35"].min())
 # 
 # These updates helped me better understand the IT job market and prepare for the next part of my project.
 
-# In[23]:
-
-
-# ⚠️ Make sure you run this cell at the end of your notebook before every submission!
-get_ipython().system('jupyter nbconvert --to python source.ipynb')
-
-
 # # Checkpoint 3: Machine Learning
 # 
 # ## 1. Machine Learning Implementation Process
@@ -407,7 +426,7 @@ get_ipython().system('jupyter nbconvert --to python source.ipynb')
 # 
 # In this checkpoint, I will use my IT job market data to build machine learning models that predict job growth. I will review the data for missing values and other issues before training the models.
 
-# In[25]:
+# In[56]:
 
 
 import pandas as pd
@@ -439,13 +458,13 @@ print(employment_df.dtypes)
 # 
 # I will use 80% of the data to train my model and 20% to test it. This will help me see how well the model predicts job growth using data it has not seen before.
 
-# In[25]:
+# In[57]:
 
 
 get_ipython().run_line_magic('pip', 'install scikit-learn')
 
 
-# In[35]:
+# In[58]:
 
 
 employment_df = pd.read_excel(
@@ -457,19 +476,7 @@ employment_df = pd.read_excel(
 employment_df.columns = employment_df.columns.astype(str)
 
 
-# In[37]:
-
-
-employment_df.columns = employment_df.columns.astype(str)
-
-
-# In[36]:
-
-
-print(employment_df.columns.tolist())
-
-
-# In[43]:
+# In[59]:
 
 
 from sklearn.model_selection import train_test_split
@@ -499,25 +506,11 @@ print("Training records:", len(X_train))
 print("Testing records:", len(X_test))
 
 
-# In[24]:
-
-
-import pandas as pd
-
-preview = pd.read_excel(
-    "occupation.xlsx",
-    sheet_name="Table 1.2",
-    header=None
-)
-
-display(preview.head(6))
-
-
 # ### Process: Data Cleaning Pipeline
 # 
 # I will prepare the data for machine learning by filling in missing values, converting education levels into numbers, and scaling the numerical data. This will help the models work with the information correctly.
 
-# In[44]:
+# In[60]:
 
 
 from sklearn.pipeline import Pipeline
@@ -555,14 +548,7 @@ print("Data cleaning pipeline created successfully!")
 # 
 # I will train two different models to predict job growth. I will compare their results to see which model performs better.
 
-# In[45]:
-
-
-print(X_train.columns.tolist())
-print(X_train.dtypes)
-
-
-# In[46]:
+# In[61]:
 
 
 from sklearn.linear_model import LinearRegression
@@ -588,7 +574,7 @@ forest_model.fit(X_train, y_train)
 print("Both models trained successfully!")
 
 
-# In[47]:
+# In[62]:
 
 
 from sklearn.metrics import mean_absolute_error, r2_score
@@ -625,3 +611,222 @@ print("R2:", r2_score(y_test, forest_predictions))
 # For Checkpoint 3, I prepared my data for machine learning, divided it into training and testing sets, and created a data cleaning pipeline.
 # 
 # I also trained two machine learning models and compared their results. Random Forest performed slightly better, but both models could still be improved.
+
+# # Final Project: Additional Analysis
+# 
+# ## 1. Combining Data Sources
+# 
+# I will combine the BLS employment and wage datasets using occupation codes. This will allow me to compare salary, employment, and projected job growth across IT careers.
+
+# In[63]:
+
+
+# Review the wage data before combining datasets
+display(wages_df[[
+    "AREA_TITLE",
+    "NAICS_TITLE",
+    "OCC_CODE",
+    "OCC_TITLE",
+    "A_MEDIAN"
+]].head(10))
+
+print(wages_df["AREA_TITLE"].unique()[:20])
+print(wages_df["NAICS_TITLE"].unique()[:20])
+
+
+# In[64]:
+
+
+# Check for duplicate occupation codes
+print("Employment dataset duplicates:")
+display(employment_df[
+    employment_df["2025 National Employment Matrix code"].duplicated(keep=False)
+].head(10))
+
+print("Wage dataset duplicates:")
+display(wages_df[
+    wages_df["OCC_CODE"].duplicated(keep=False)
+].head(10))
+
+
+# In[65]:
+
+
+# Clean employment data
+employment_clean = employment_df.dropna(
+    subset=["2025 National Employment Matrix code"]
+)
+
+# Clean wage data
+wages_clean = wages_df[["OCC_CODE", "A_MEDIAN"]].dropna()
+wages_clean = wages_clean.drop_duplicates()
+
+# Combine both datasets
+combined_df = pd.merge(
+    employment_clean,
+    wages_clean,
+    left_on="2025 National Employment Matrix code",
+    right_on="OCC_CODE",
+    how="inner",
+    validate="one_to_one"
+)
+
+print("Combined records:", len(combined_df))
+display(combined_df.head())
+
+
+# In[66]:
+
+
+# Filter for individual computer-related careers
+it_df = combined_df[
+    (combined_df["OCC_CODE"].str.startswith("15-1")) &
+    (combined_df["Occupation type"] == "Line item")
+].copy()
+
+print("IT career records:", len(it_df))
+
+display(it_df[[
+    "2025 National Employment Matrix title",
+    "A_MEDIAN",
+    "Employment change, percent, 2025–35",
+    "Typical education needed for entry"
+]])
+
+
+# ### Data Integration Findings
+# 
+# I combined the employment and wage datasets using occupation codes. Before combining them, I removed records with missing occupation codes and repeated wage records.
+# 
+# The combined dataset contained 1,110 records. I then filtered the data to focus on 15 individual computer-related careers. This allowed me to compare salaries, projected job growth, and education requirements.
+
+# ## 2. Interactive Data Visualizations
+# 
+# I will use Plotly to create interactive charts that compare IT careers based on salary, projected job growth, and education requirements. These charts will allow users to explore the data more closely.
+
+# In[67]:
+
+
+get_ipython().run_line_magic('pip', 'install plotly nbformat')
+
+
+# In[68]:
+
+
+import plotly.express as px
+
+# Compare median salaries across IT careers
+fig = px.bar(
+    it_df.sort_values("A_MEDIAN", ascending=False),
+    x="A_MEDIAN",
+    y="2025 National Employment Matrix title",
+    orientation="h",
+    title="Median Annual Salaries of IT Careers",
+    labels={
+        "A_MEDIAN": "Median Annual Salary ($)",
+        "2025 National Employment Matrix title": "IT Career"
+    }
+)
+
+fig.update_layout(
+    yaxis_autorange="reversed",
+    height=650
+)
+
+fig.show()
+
+
+# In[69]:
+
+
+# Compare salary, job growth, and education requirements
+fig = px.scatter(
+    it_df,
+    x="Employment change, percent, 2025–35",
+    y="A_MEDIAN",
+    color="Typical education needed for entry",
+    hover_name="2025 National Employment Matrix title",
+    title="IT Career Salaries vs. Projected Job Growth",
+    labels={
+        "Employment change, percent, 2025–35": "Projected Job Growth (%)",
+        "A_MEDIAN": "Median Annual Salary ($)",
+        "Typical education needed for entry": "Education Level"
+    }
+)
+
+fig.update_traces(marker=dict(size=12))
+fig.show()
+
+
+# ### Visualization Findings
+# 
+# The charts show that computer and information research scientists have the highest median salary and projected job growth among the IT careers studied. Information security analysts also have strong projected job growth.
+# 
+# Most of the IT careers require a bachelor's degree. However, not all careers with the same education requirements have similar salaries or job growth.
+# 
+# These results show that salary, education, and job growth are all important factors when choosing an IT career.
+
+# ## 3. Machine Learning Review
+# 
+# I used Linear Regression and Random Forest to predict projected job growth based on salary, employment numbers, and education requirements.
+# 
+# Random Forest performed slightly better than Linear Regression. However, both models had low R² scores, which shows that these factors alone were not enough to explain job growth accurately.
+# 
+# The models were trained using different types of occupations because the IT dataset only contained 15 records. This means the results may not fully represent the IT job market.
+# 
+# In the future, I would collect more IT career data and include additional factors to improve the models.
+
+# ## 4. Federal IT Careers
+# 
+# I will use the USAJOBS occupational series data to explore IT career categories within the federal government. This will provide another perspective on IT career opportunities.
+
+# In[70]:
+
+
+# Convert USAJOBS occupational series into a DataFrame
+federal_df = pd.DataFrame(
+    usajobs_data["CodeList"][0]["ValidValue"]
+)
+
+display(federal_df.head())
+print(federal_df.columns.tolist())
+
+
+# In[71]:
+
+
+# Filter active federal IT occupational series
+federal_it = federal_df[
+    (federal_df["JobFamily"] == "2200") &
+    (federal_df["IsDisabled"] == "No")
+]
+
+print("Federal IT occupational series:", len(federal_it))
+
+display(federal_it[["Code", "Value"]])
+
+
+# ### Federal IT Career Findings
+# 
+# The USAJOBS dataset contained 21 active federal IT occupational series. Many of these categories focused on cybersecurity, including network operations, digital forensics, and cybersecurity engineering.
+# 
+# This supports the BLS findings that information security is an important area of IT. However, the USAJOBS data identifies career categories rather than current job openings or projected job growth.
+
+# ## 5. Final Findings and Conclusion
+# 
+# The goal of this project was to compare IT careers based on salary, projected job growth, and education requirements.
+# 
+# The results showed that computer and information research scientists and information security analysts had the highest projected job growth. Database architects and software developers also offered high salaries and positive job growth.
+# 
+# Most of the IT careers studied required a bachelor's degree. However, a higher salary did not always mean higher job growth.
+# 
+# Random Forest performed slightly better than Linear Regression, but both models had limited accuracy.
+# 
+# Overall, this project helped me understand the IT job market and how data can be used to make better career decisions. In the future, I would collect more data to improve my analysis and machine learning models.
+
+# In[72]:
+
+
+# ⚠️ Make sure you run this cell at the end of your notebook before every submission!
+get_ipython().system('jupyter nbconvert --to python source.ipynb')
+
